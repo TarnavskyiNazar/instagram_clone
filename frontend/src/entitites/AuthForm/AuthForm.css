@@ -1,0 +1,87 @@
+@import url("https://fonts.googleapis.com/css2?family=Pacifico&display=swap");
+
+.logo-text {
+  font-family: "Pacifico", cursive;
+  font-size: 48px;
+  color: #000;
+}
+
+.form {
+  border: 1px solid rgba(219, 219, 219, 1);
+  padding: 20px;
+  width: 350px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  margin: 50px auto;
+}
+.formTop {
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+}
+.formTop p {
+  width: 268px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+}
+.formCenter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 auto;
+}
+.formBottom {
+  display: flex;
+  flex-direction: column;
+  width: 268px;
+  margin: 0 auto;
+}
+.formBottom p {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+}
+.formBottom span {
+  color: blue;
+  cursor: pointer;
+}
+
+.form input {
+  width: 268px;
+  height: 38px;
+  background-color: rgba(219, 219, 219, 1);
+  border: 1px solid rgba(219, 219, 219, 1);
+  padding-left: 10px;
+}
+
+.form p {
+  color: rgba(115, 115, 115, 1);
+  margin-bottom: 10px;
+  margin-top: 20px;
+}
+.sign-btn {
+  margin-top: 20px;
+  color: white;
+  background-color: rgba(0, 149, 246, 1);
+  width: 268px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+.small-form {
+  width: 350px;
+  border: 1px solid rgba(219, 219, 219, 1);
+  text-align: center;
+  margin: 0 auto;
+  padding: 20px;
+  margin-top: -20px;
+  margin-bottom: 50px;
+}
+.small-form span {
+  color: blue;
+  cursor: pointer;
+}

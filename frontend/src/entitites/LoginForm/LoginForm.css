@@ -1,0 +1,81 @@
+@import url("https://fonts.googleapis.com/css2?family=Pacifico&display=swap");
+
+.logo-text {
+  font-family: "Pacifico", cursive;
+  font-size: 48px;
+  color: #000;
+  margin: 20px auto;
+}
+
+.main {
+  display: flex;
+  width: 935px;
+  gap: 50px;
+  margin: 100px auto;
+}
+.big-form {
+  width: 350px;
+  border: 1px solid rgba(219, 219, 219, 1);
+}
+.big-form input {
+  width: 268px;
+  height: 38px;
+  background-color: rgba(219, 219, 219, 1);
+  border: 1px solid rgba(219, 219, 219, 1);
+  margin: 0 auto;
+  padding-left: 10px;
+  border-radius: 3px;
+}
+.log-btn {
+  margin: 0 auto;
+  margin-top: 20px;
+  color: white;
+  background-color: rgba(0, 149, 246, 1);
+  width: 268px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+.main-right .small-form {
+  width: 350px;
+  border: 1px solid rgba(219, 219, 219, 1);
+  text-align: center;
+  margin-top: 50px;
+  padding: 20px;
+}
+.main-right {
+  width: 350px;
+}
+.main-right p {
+  text-align: center;
+  position: relative;
+}
+.or::after {
+  content: "";
+  background-color: rgba(219, 219, 219, 1);
+  width: 110px;
+  height: 1px;
+  position: absolute;
+  top: 10px;
+  left: 45px;
+}
+.or::before {
+  content: "";
+  background-color: rgba(219, 219, 219, 1);
+  width: 110px;
+  height: 1px;
+  position: absolute;
+  top: 10px;
+  right: 45px;
+}
+.main .small-form span {
+  color: blue;
+  cursor: pointer;
+}
+.forgot_pass {
+  color: rgba(0, 55, 107, 1);
+  margin-bottom: 50px;
+  margin-top: 20px;
+}

@@ -1,0 +1,47 @@
+.comment-item {
+  display: flex;
+  margin-top: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.comment-item-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+}
+
+.comment-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid #efefef;
+}
+
+.comment-content-block {
+  flex: 1;
+  font-size: 13px;
+  line-height: 16px;
+  color: #262626;
+  word-break: break-word;
+}
+
+.comment-content-block strong {
+  font-weight: 600;
+  color: #262626;
+  margin-right: 4px;
+  display: inline;
+}
+
+.comment-content-block span {
+  display: inline;
+}
+
+.comment-item-link:hover strong {
+  color: #737373;
+}

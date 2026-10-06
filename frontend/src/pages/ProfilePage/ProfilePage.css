@@ -1,0 +1,143 @@
+.profile {
+  display: flex;
+  align-items: flex-start;
+}
+
+.profile-main {
+  margin-left: 294px;
+  padding: 40px 20px;
+  width: 100%;
+}
+
+.profile-main-top {
+  display: flex;
+  gap: 80px;
+  margin-bottom: 40px;
+}
+
+.profile-main-top-left img {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-main-right {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.main-right-top {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.main-right-top p {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.main-right-top button {
+  padding: 7px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.main-right-top button a {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.main-right-top button {
+  background: #efefef;
+  color: #000;
+}
+
+.main-right-top button:hover {
+  background: #dbdbdb;
+}
+
+.main-right-top button:not(.message-btn):not(:has(a)):contains-token {
+}
+
+.main-right-top button:not(.message-btn):not(:has(a)) {
+}
+
+.follow-blue {
+  background-color: #0095f6 !important;
+  color: white !important;
+}
+.follow-blue:hover {
+  background-color: #1877f2 !important;
+}
+
+.main-right-center {
+  display: flex;
+  gap: 40px;
+}
+
+.main-right-center p {
+  font-size: 16px;
+  margin: 0;
+}
+
+.main-right-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.main-right-bottom ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.main-right-bottom li {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.main-right-bottom a {
+  font-size: 14px;
+  color: #002d58;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.main-right-bottom a:hover {
+  text-decoration: underline;
+}
+
+.profile-main-botom {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.profile-main-botom img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: transform 0.2s ease;
+}
+
+.profile-main-botom img:hover {
+  transform: scale(1.02);
+}

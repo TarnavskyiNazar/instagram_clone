@@ -1,0 +1,32 @@
+.search-panel h2 {
+  margin-bottom: 20px;
+}
+.search-panel input {
+  margin-bottom: 20px;
+  padding: 5px 10px;
+  background-color: rgba(239, 239, 239, 1);
+  border: none;
+  border-radius: 6px;
+  width: 100%;
+}
+.search-item img {
+  width: 30px;
+  height: 30px;
+}
+.search-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.recent-item img {
+  width: 30px;
+  height: 30px;
+}
+.recent-item {
+  display: flex;
+  margin-top: 10px;
+  justify-content: space-between;
+}
+.search-panel li {
+  cursor: pointer;
+}

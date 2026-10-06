@@ -1,0 +1,126 @@
+.edit-profile {
+  display: flex;
+}
+
+.edit-profile-main {
+  margin-left: 294px; 
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.edit-profile-main h3 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+
+.edit-profile-main-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background-color: #efefef;
+  padding: 20px;
+  border-radius: 10px;
+
+  width: 600px;
+  margin-bottom: 40px;
+}
+
+.top-left {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.top-left-left img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.top-left-right {
+  display: flex;
+  flex-direction: column;
+}
+
+.top-left-right h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.top-left-right p {
+  margin: 0;
+  font-size: 14px;
+  color: #555;
+}
+
+.top-right button {
+  width: 120px;
+  height: 32px;
+  background-color: #0095f6;
+  color: white;
+  border-radius: 6px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.edit-profile-form {
+  display: flex;
+  flex-direction: column;
+  width: 600px;
+}
+
+.edit-profile-form label {
+  margin-bottom: 5px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.edit-profile-form input {
+  width: 400px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #dbdbdb;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.edit-profile-form textarea {
+  width: 400px;
+  height: 80px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #dbdbdb;
+  resize: none;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.save-btn {
+  width: 120px;
+  height: 32px;
+  background-color: #0095f6;
+  color: white;
+  border-radius: 6px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.form-success {
+  color: #0095f6;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.form-error {
+  color: red;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
