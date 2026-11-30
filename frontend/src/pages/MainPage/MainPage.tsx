@@ -10,7 +10,7 @@ import type { Follow, PostData, User } from "../../shared/api/types";
 
 const MainPage = () => {
   const [posts, setPosts] = useState<PostData[]>([]);
-  const [user, setUser] = useState<User | undefined>();
+  const [, setUser] = useState<User | undefined>();
   const [commentsVersion, setCommentsVersion] = useState(0);
   const [selectedPostId, setSelectedPostId] = useState<number | null>(null);
   const [followingsIds, setFollowingsIds] = useState<Set<number>>(new Set());

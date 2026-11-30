@@ -33,7 +33,6 @@ const Post = ({
   onClose,
   postId,
   onCommentAdded,
-  onRefreshFeed,
 }: PostProps) => {
   const [error, setError] = useState("");
   const [user, setUser] = useState<User | undefined>();
@@ -180,9 +179,9 @@ const Post = ({
               user?.id === post?.userId
                 ? RouterPath[AppRoute.PROFILE]
                 : RouterPath[AppRoute.OTHER_PROFILE].replace(
-                    ":id",
-                    String(post?.userId),
-                  )
+                  ":id",
+                  String(post?.userId),
+                )
             }
             className="post-header-author-link"
             onClick={onClose}
@@ -209,9 +208,9 @@ const Post = ({
               user?.id === comment.userId
                 ? RouterPath[AppRoute.PROFILE]
                 : RouterPath[AppRoute.OTHER_PROFILE].replace(
-                    ":id",
-                    String(comment.userId),
-                  );
+                  ":id",
+                  String(comment.userId),
+                );
 
             return (
               <div key={comment.id} className="center-left">

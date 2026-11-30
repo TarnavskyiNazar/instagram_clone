@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { AppRoute, RouterPath } from "../../shared/config/routesPaths";
 import "../Sidebar/Sidebar.css";
@@ -30,6 +31,7 @@ const Sidebar = () => {
         setError((e as Error).message);
       }
     }
+
     loadData();
   }, []);
 
@@ -37,6 +39,13 @@ const Sidebar = () => {
     <>
       <div className="sidebar">
         <h3>ICHGRAM</h3>
+
+        {error && (
+          <p className="form-error" role="alert">
+            {error}
+          </p>
+        )}
+
         <ul>
           <li>
             <Link
@@ -46,7 +55,11 @@ const Sidebar = () => {
               Home
             </Link>
           </li>
-          <li onClick={() => togglePanel("search")}>Search</li>
+
+          <li onClick={() => togglePanel("search")}>
+            Search
+          </li>
+
           <li>
             <Link
               to={RouterPath[AppRoute.EXPLORE]}
@@ -55,6 +68,7 @@ const Sidebar = () => {
               Explore
             </Link>
           </li>
+
           <li>
             <Link
               to={RouterPath[AppRoute.MESSAGE]}
@@ -63,13 +77,17 @@ const Sidebar = () => {
               Messages
             </Link>
           </li>
+
           <li
             className={activePanel === "notifications" ? "active" : ""}
             onClick={() => togglePanel("notifications")}
           >
             Notifications
           </li>
-          <li onClick={() => setIsOpen(true)}>Create</li>
+
+          <li onClick={() => setIsOpen(true)}>
+            Create
+          </li>
 
           <li className="profile-li">
             <Link
@@ -94,10 +112,20 @@ const Sidebar = () => {
           <CreatePostForm onClose={() => setIsOpen(false)} />
         </div>
       )}
+
       {activePanel && (
-        <div className="panel-overlay" onClick={() => setActivePanel(null)}>
-          <div className="side-panel" onClick={(e) => e.stopPropagation()}>
-            {activePanel === "notifications" && <NotificationPanel />}
+        <div
+          className="panel-overlay"
+          onClick={() => setActivePanel(null)}
+        >
+          <div
+            className="side-panel"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {activePanel === "notifications" && (
+              <NotificationPanel />
+            )}
+
             {activePanel === "search" && (
               <SearchPanel onClose={() => setActivePanel(null)} />
             )}
