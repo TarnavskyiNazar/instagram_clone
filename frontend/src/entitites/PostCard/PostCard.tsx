@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import inst_logo from "../../shared/assets/inst-logo.png";
 import { apiFetch } from "../../shared/api/apiClient";
@@ -30,7 +31,7 @@ const PostCard = ({
   const [likedByMe, setLikedByMe] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [comments, setComments] = useState<Comment[]>([]);
-  const [showAllComments, setShowAllComments] = useState<boolean>(false);
+  const [showAllComments, setShowAllComments] = useState(false);
   const [lastCommentUser, setLastCommentUser] = useState<User | null>(null);
 
   useEffect(() => {
@@ -38,46 +39,54 @@ const PostCard = ({
       try {
         const postAuthor = await apiFetch(`/users/${post.userId}`);
         setAuthor(postAuthor);
-        const me = await apiFetch("/auth/me");
 
+        const me = await apiFetch("/auth/me");
         setUser(me);
 
         const likesData = await apiFetch(`/posts/${post.id}/likes`);
-
         setLikes(likesData);
 
-        const isLiked = likesData.some((like: Like) => like.userId === me.id);
+        const isLiked = likesData.some(
+          (like: Like) => like.userId === me.id,
+        );
 
         setLikedByMe(isLiked);
+
         const commentsData = await apiFetch(`/posts/${post.id}/comments`);
         setComments(commentsData);
 
         if (commentsData.length > 0) {
-          const user = await apiFetch(
+          const lastUser = await apiFetch(
             `/users/${commentsData[commentsData.length - 1].userId}`,
           );
 
-          setLastCommentUser(user);
+          setLastCommentUser(lastUser);
+        } else {
+          setLastCommentUser(null);
         }
       } catch (e) {
-        setError((e as Error).message);
+        setError(
+          e instanceof Error ? e.message : "Failed to load post",
+        );
       }
     }
 
     loadProfileData();
-  }, [post.id, commentVersion]);
+  }, [post.id, post.userId, commentVersion]);
 
   async function onHandleClick() {
     try {
-      const res = await toggleLike(post.id);
+      setError(null);
 
+      const res = await toggleLike(post.id);
       setLikedByMe(res.liked);
 
       const likesData = await apiFetch(`/posts/${post.id}/likes`);
-
       setLikes(likesData);
     } catch (e) {
-      setError((e as Error).message);
+      setError(
+        e instanceof Error ? e.message : "Failed to update like",
+      );
     }
   }
 
@@ -90,22 +99,29 @@ const PostCard = ({
               user?.id === post.userId
                 ? RouterPath[AppRoute.PROFILE]
                 : RouterPath[AppRoute.OTHER_PROFILE].replace(
-                    ":id",
-                    String(post.userId),
-                  )
+                  ":id",
+                  String(post.userId),
+                )
             }
             className="post-card-user-link"
           >
             <div className="post-card-user">
               <img src={author?.avatar || inst_logo} alt="" />
-              <strong>{author?.username || author?.name || "username"}</strong>
+
+              <strong>
+                {author?.username || author?.name || "username"}
+              </strong>
+
               <span>•</span>
               <span>{formatTime(post.createdAt)}</span>
             </div>
           </Link>
 
           {!isFollowing && user?.id !== post.userId && (
-            <button onClick={onToggleFollow} className="follow-button">
+            <button
+              onClick={onToggleFollow}
+              className="follow-button"
+            >
               follow
             </button>
           )}
@@ -120,13 +136,14 @@ const PostCard = ({
         </div>
 
         <div className="post-card-actions">
-          {error && <p className="form-error">{error}</p>}
           <button className="like-button" onClick={onHandleClick}>
             {likedByMe ? "❤️" : "♡"}
           </button>
         </div>
 
-        <div className="post-card-likes">{likes.length} likes</div>
+        <div className="post-card-likes">
+          {likes.length} likes
+        </div>
 
         <div className="post-card-description">
           <span>{post.content}</span>
@@ -158,7 +175,10 @@ const PostCard = ({
                 <strong>
                   {lastCommentUser?.username || lastCommentUser?.name}
                 </strong>
-                <span>{comments[comments.length - 1].content}</span>
+
+                <span>
+                  {comments[comments.length - 1].content}
+                </span>
               </div>
             )}
 
@@ -173,8 +193,15 @@ const PostCard = ({
           </>
         )}
 
-        <div className="post-card-time">{formatTime(post.createdAt)}</div>
-        {error && <p className="post-card-error">{error}</p>}
+        <div className="post-card-time">
+          {formatTime(post.createdAt)}
+        </div>
+
+        {error && (
+          <p className="post-card-error" role="alert">
+            {error}
+          </p>
+        )}
       </article>
     </div>
   );

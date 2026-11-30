@@ -70,8 +70,7 @@
   background: #dbdbdb;
 }
 
-.main-right-top button:not(.message-btn):not(:has(a)):contains-token {
-}
+
 
 .main-right-top button:not(.message-btn):not(:has(a)) {
 }

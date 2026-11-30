@@ -1,33 +1,72 @@
+
 import { useEffect, useState } from "react";
 import "./NotificationPanel.css";
 import { apiFetch } from "../../shared/api/apiClient";
 import NotificationItem from "../../entitites/NotificationItem/NotificationItem";
 import type { Notification } from "../../shared/api/types";
 
+const DAY_IN_MS = 24 * 60 * 60 * 1000;
+
 const NotificationsPanel = () => {
   const [notifications, setNotifications] = useState<Notification[]>([]);
+  const [currentTime, setCurrentTime] = useState(() => Date.now());
+  const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    async function getNotification() {
-      const myNotifications = await apiFetch("/notifications");
-      setNotifications(myNotifications);
+    async function getNotifications() {
+      try {
+        const myNotifications = await apiFetch("/notifications");
+        setNotifications(myNotifications);
+      } catch (e) {
+        setError(
+          e instanceof Error
+            ? e.message
+            : "Failed to load notifications",
+        );
+      } finally {
+        setIsLoading(false);
+      }
     }
-    getNotification();
+
+    getNotifications();
   }, []);
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      setCurrentTime(Date.now());
+    }, 60_000);
+
+    return () => window.clearInterval(intervalId);
+  }, []);
+
   const newNotifications = notifications.filter(
     (notification) =>
-      Date.now() - new Date(notification.createdAt).getTime() <
-      24 * 60 * 60 * 1000,
+      currentTime - new Date(notification.createdAt).getTime() <
+      DAY_IN_MS,
   );
 
   const oldNotifications = notifications.filter(
     (notification) =>
-      Date.now() - new Date(notification.createdAt).getTime() >=
-      24 * 60 * 60 * 1000,
+      currentTime - new Date(notification.createdAt).getTime() >=
+      DAY_IN_MS,
   );
+
   return (
     <div className="notifications-panel">
       <h2>Notifications</h2>
+
+      {isLoading && <p>Loading...</p>}
+
+      {error && (
+        <p className="form-error" role="alert">
+          {error}
+        </p>
+      )}
+
+      {!isLoading && !error && notifications.length === 0 && (
+        <p>No notifications yet.</p>
+      )}
 
       {newNotifications.length > 0 && (
         <>
